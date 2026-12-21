@@ -243,9 +243,9 @@ mod tests {
 
     #[test]
     fn test_eq_and_ord() {
-        let a = LazyCStr::new(b"abc\0def");
-        let b = LazyCStr::new(b"abc\0xyz");
-        let c = LazyCStr::new(b"abd\0def");
+        let a = LazyCStr::new(b"bat\0def");
+        let b = LazyCStr::new(b"bat\0xyz");
+        let c = LazyCStr::new(b"bay\0def");
         assert_eq!(a, b);
         assert!(a < c);
         assert!(c > b);
@@ -266,13 +266,13 @@ mod tests {
 
     #[test]
     fn test_partial_ord_with_bytestr() {
-        let bytes = b"abc\0bar";
+        let bytes = b"bat\0bar";
         let cstr = LazyCStr::new(bytes);
-        let bs = ByteStr::new(b"abd");
+        let bs = ByteStr::new(b"bay");
         assert!(cstr < bs);
         assert!(bs > cstr);
 
-        let bs = b"abd";
+        let bs = b"bay";
         assert!(cstr < bs);
         assert!(bs > cstr);
     }
