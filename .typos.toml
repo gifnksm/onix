@@ -1,0 +1,12 @@
+[default.extend-words]
+# acronyms
+sie = "sie"
+arbitre = "arbitre"
+
+[files]
+ignore-hidden = false
+extend-exclude = [".git"]
+
+[type.rust.extend-identifiers]
+# Node deserializer type parameter.
+ND = "ND"
